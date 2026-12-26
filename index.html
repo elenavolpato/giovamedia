@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Enrico Giova Media</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+      }
+      body {
+        display: grid;
+        place-items: center;
+        overflow: hidden;
+        background: #000;
+      }
+      .logo {
+        width: min(72vmin, 520px);
+        height: auto;
+        overflow: visible;
+      }
+
+      /* White outer frame: a soft fade-in after the red animation. */
+      .outer-lines {
+        opacity: 0;
+        animation: fade-in 1.5s ease-out 5.2s forwards;
+      }
+
+      /* The red center is drawn as one full-width stroke from the start. */
+      .red-trace {
+        fill: none;
+        stroke: #800000;
+        stroke-width: 12;
+        stroke-linejoin: miter;
+        stroke-linecap: butt;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+        animation: draw-red 4.4s cubic-bezier(0.55, 0, 0.35, 1) 0.25s forwards;
+      }
+
+      @keyframes draw-red {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @keyframes fade-in {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+
+      /* Replay the sequence whenever the page is refreshed. */
+      @media (prefers-reduced-motion: reduce) {
+        .red-trace {
+          animation: none;
+          stroke-dashoffset: 0;
+        }
+        .outer-lines {
+          animation: none;
+          opacity: 1;
+        }
+      }
+
+      #left-line {
+        opacity: 0;
+        transform: translateX(-40px);
+        animation: enter-left 3.5s cubic-bezier(0.22, 1, 0.36, 1) 4.5s forwards;
+        transform-box: fill-box;
+      }
+
+      /* Right outline enters from the right */
+      #right-line {
+        opacity: 0;
+        transform: translateX(40px);
+        animation: enter-right 3.5s cubic-bezier(0.22, 1, 0.36, 1) 4.5s forwards;
+        transform-box: fill-box;
+      }
+
+      @keyframes enter-left {
+        from {
+          opacity: 0;
+          transform: translateX(-40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0px);
+        }
+      }
+
+      @keyframes enter-right {
+        from {
+          opacity: 0;
+          transform: translateX(40px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(-7px);
+        }
+      }
+
+      h1 {
+        color: #fff;
+        margin: 0;
+        padding: 0;
+        text-transform: uppercase;
+        font-family: Verdana, Geneva, Tahoma, sans-serif;
+      }
+
+      .logo-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 4.5rem;
+      }
+      .name {
+      }
+    </style>
+  </head>
+  <body>
+    <div class="logo-container">
+      <svg class="logo" viewBox="0 0 306.24024 306.87891" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated geometric logo">
+        <g transform="translate(-251.520084,-92.800622)">
+          <!-- Outer white lines are separated for independent positioning/animation. -->
+          <path
+            id="left-line"
+            class="outer-lines"
+            fill="#fff"
+            d="M 251.52001,246.39999
+           V 93.119995
+           h 87.2 87.20001
+           v 4.96 4.959995
+           h -82.40001 -82.4
+           v 143.36 143.35999
+           h 82.4 82.40001
+           v 4.96 4.96
+           h -87.20001 -87.2
+           z"
+          />
+
+          <path
+            id="right-line"
+            transform="translate(-12 0)"
+            class="outer-lines"
+            fill="#fff"
+            d="M 471.75168,394.79998
+           l 0.0883,-4.88
+           38.16,-0.0813
+           38.16,-0.0813
+           V 246.39869 103.03999
+           h -38.24834 -38.24833
+           l 0.0883,-4.879995
+           0.0883,-4.88
+           42.96,-0.08116
+           42.96,-0.08116
+           V 246.39883 399.67998
+           h -43.04834 -43.04833
+           z"
+          />
+
+          <!-- Red center: one 15-unit stroke, drawn only downward with alternating horizontal runs. -->
+          <path
+            class="red-trace"
+            pathLength="1"
+            d="M 444.39898,92.800622
+           V 151.04086
+           H 309.99859
+           V 221.43929
+           H 421.67828
+           V 270.07991
+           H 309.99859
+           V 340.80061
+           H 444.39898
+           V 399.04086"
+          />
+        </g>
+      </svg>
+      <div class="outer-lines">
+        <img src="name.svg" alt="Enrico Giovanetti" style="width: 75vw" />
+      </div>
+    </div>
+  </body>
+</html>
